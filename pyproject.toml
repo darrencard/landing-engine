@@ -1,0 +1,21 @@
+[project]
+name = "landing-engine"
+version = "0.1.0"
+description = "The Landing Loop engine: the landing brief, the loop record, and landed, watch or stalled, in one standard-library Python package."
+requires-python = ">=3.11"
+license = "MIT"
+# Standard library only, on purpose: the skills copy this package in and run inside sandboxes that cannot install packages.
+dependencies = []
+
+[tool.ruff]
+line-length = 180
+target-version = "py311"
+
+[tool.ruff.lint]
+# E, F: errors and unused names. I: import order. B: likely bugs. UP: old syntax.
+# SIM: needless complexity. S: security (bandit).
+select = ["E", "F", "I", "B", "UP", "SIM", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+# Tests run the CLI with subprocess on fixed arguments.
+"tests/**" = ["S603", "S101"]
