@@ -51,7 +51,11 @@ def path_for(folder: Path, bet_slug: str) -> Path:
 
 def load(folder: Path, bet_slug: str) -> dict[str, Any] | None:
     """The record as it stands, or None when there is none yet. Refused if it is not a landing-loop/1 record for this bet."""
-    p = path_for(folder, bet_slug)
+    return load_at(path_for(folder, bet_slug), bet_slug)
+
+
+def load_at(p: Path, bet_slug: str) -> dict[str, Any] | None:
+    """load() for a record at an explicit path, for a skill that names its records folder itself."""
     if not p.exists():
         return None
     if p.stat().st_size > MAX_RECORD_BYTES:
@@ -200,14 +204,19 @@ def write(folder: Path, bet_slug: str, key: str, value: dict[str, Any], brief_pa
     A new record gets schema, bet and brief (brief only when brief_path is given). An existing key is replaced where it
     stands; a new key goes at the end (did-it-land's rule) or, with in_order, in its place in ORDER.
     """
+    return write_at(path_for(folder, bet_slug), bet_slug, key, value, brief_path, in_order=in_order)
+
+
+def write_at(p: Path, bet_slug: str, key: str, value: dict[str, Any], brief_path: Path | None = None, *, in_order: bool = False) -> Path:
+    """write() for a record at an explicit path, for a skill that names its records folder itself (spec-auditor's
+    --landing). The brief's path is kept relative to the folder that holds the records folder, as write() keeps it."""
     _check_key(key)
-    p = path_for(folder, bet_slug)
-    record = load(folder, bet_slug)
+    record = load_at(p, bet_slug)
     if record is None:
         record = {"schema": SCHEMA, "bet": bet_slug}
         if brief_path is not None:
             # The brief's path relative to the working folder, so the record reads the same on any machine.
-            rel = Path(os.path.relpath(brief_path.resolve(), folder.resolve())).as_posix()
+            rel = Path(os.path.relpath(brief_path.resolve(), p.parent.parent.resolve())).as_posix()
             record["brief"] = {"path": rel, "sha256": sha256(brief_path)}
     out = _placed(record, key, value) if in_order else {**record, key: value}
     p.parent.mkdir(parents=True, exist_ok=True)

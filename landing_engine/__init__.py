@@ -14,4 +14,4 @@ import sys
 if sys.version_info < (3, 11):  # noqa: UP036  (the guard exists for older interpreters)
     raise SystemExit(f"landing_engine: needs Python 3.11 or later; try python3.12 (this is {sys.version.split()[0]}).")
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"

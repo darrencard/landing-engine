@@ -241,5 +241,32 @@ class AcmeSample(unittest.TestCase):
             self.assertEqual((work / "landing" / "quote-drafting.json").read_bytes(), (src / "expected-quote-drafting.json").read_bytes())
 
 
+class WriteAt(unittest.TestCase):
+    """write_at and load_at: the same rules for a record at an explicit path."""
+
+    def test_writes_any_records_folder_and_keeps_other_keys(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "records" / "quote-drafting.json"
+            loop.write_at(p, "quote-drafting", "spec", {"verdict": "pass"})
+            self.assertEqual(json.loads(p.read_text(encoding="utf-8")), {"schema": "landing-loop/1", "bet": "quote-drafting", "spec": {"verdict": "pass"}})
+            loop.write_at(p, "quote-drafting", "landed", {"status": "watch"})
+            loop.write_at(p, "quote-drafting", "spec", {"verdict": "hold"})
+            self.assertEqual(list(json.loads(p.read_text(encoding="utf-8"))), ["schema", "bet", "spec", "landed"])
+
+    def test_refuses_a_record_for_another_bet(self):
+        with tempfile.TemporaryDirectory() as t:
+            p = Path(t) / "quote-drafting.json"
+            p.write_text(json.dumps({"schema": "landing-loop/1", "bet": "other"}), encoding="utf-8")
+            with self.assertRaises(loop.RecordError):
+                loop.write_at(p, "quote-drafting", "spec", {})
+
+    def test_write_is_write_at_on_the_landing_path(self):
+        with tempfile.TemporaryDirectory() as t:
+            a, b = Path(t) / "a", Path(t) / "b"
+            loop.write(a, "x", "spec", {"v": 1})
+            loop.write_at(loop.path_for(b, "x"), "x", "spec", {"v": 1})
+            self.assertEqual(loop.path_for(a, "x").read_bytes(), loop.path_for(b, "x").read_bytes())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,6 +1,6 @@
 [project]
 name = "landing-engine"
-version = "0.1.0"
+version = "0.1.1"
 description = "The Landing Loop engine: the landing brief, the loop record, and landed, watch or stalled, in one standard-library Python package."
 requires-python = ">=3.11"
 license = "MIT"
