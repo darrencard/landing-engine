@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.1.1 (2026-12-02)
 
+- `record.load_at` and `record.write_at`: the same load and write for a record at an explicit path, for a skill that names its records folder itself (spec-auditor's `--landing`). `load` and `write` now call them; their behaviour is unchanged.
 - `tools/sync.py`: copies the package into a skill and pins it by commit and sha256 in the skill's `VENDORED.json` (step 3 of the one-engine plan). No change to the package.
 
 ## 0.1.0 (2026-12-02)
