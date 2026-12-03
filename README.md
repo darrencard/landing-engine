@@ -30,6 +30,14 @@ Prints the read as JSON: each bet's status, reason, figures (each with its sourc
 
 A bad input exits non-zero with every problem named.
 
+## Copying it into a skill
+
+```bash
+python3 tools/sync.py ~/did-it-land/skills/did-it-land
+```
+
+Copies `landing_engine/` into the skill's `scripts/landing_engine/` and pins this checkout's commit, version and each file's sha256 under `landing-engine` in the skill's `VENDORED.json`. It refuses when `landing_engine/` has uncommitted changes. The skill imports `from landing_engine import status` and its own test checks every hash.
+
 ## Tests
 
 ```bash

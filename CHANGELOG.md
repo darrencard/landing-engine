@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `tools/sync.py`: copies the package into a skill and pins it by commit and sha256 in the skill's `VENDORED.json` (step 3 of the one-engine plan). No change to the package.
+
 ## 0.1.0 (2026-12-02)
 
 First release: step 1 of the one-engine plan (dacard-os `plans/one-engine-python-2026-12.md`).
